@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="jobs-container container mt-4 mb-4">
+    <div class="text-center mb-4 animate-fade-in-up">
+        <h2>Job Recommendations</h2>
+        <p>Explore opportunities that match your skill set.</p>
+    </div>
+
+    {% if recommended_jobs %}
+    <div class="recommended-section animate-fade-in-up delay-1">
+        <h3 class="section-title"><i class="fa-solid fa-star text-warning"></i> Best Matches For You</h3>
+        <p class="text-muted mb-3">Based on the skills found in your most recently scanned resume.</p>
+        
+        <div class="grid-2">
+            {% for job in recommended_jobs %}
+            <div class="job-card glass-card">
+                <div class="job-header">
+                    <h4>{{ job.title }}</h4>
+                    <span class="badge badge-primary"><i class="fa-solid fa-fire"></i> High Match</span>
+                </div>
+                <p class="job-desc mt-2">{{ job.description }}</p>
+                <div class="job-skills mt-2">
+                    <strong>Required:</strong>
+                    <div class="skill-tags mt-1">
+                        {% set skills = job.skills_required.split(',') %}
+                        {% for skill in skills %}
+                            <span class="skill-tag tag-neutral">{{ skill.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="job-footer mt-3">
+                    <button class="btn-primary btn-sm btn-full" onclick="alert('Application feature coming soon!')">Apply Now</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="all-jobs-section mt-5 animate-fade-in-up delay-2">
+        <h3 class="section-title">All Available Roles</h3>
+        <div class="grid-3 mt-3">
+            {% for job in all_jobs %}
+            <div class="job-card glass-card">
+                <h4>{{ job.title }}</h4>
+                <p class="job-desc mt-1">{{ job.description }}</p>
+                <div class="job-skills mt-2">
+                    <strong>Skills:</strong>
+                    <p class="text-sm mt-1">{{ job.skills_required }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

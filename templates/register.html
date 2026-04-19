@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container container mt-4 mb-4">
+    <div class="auth-card glass-card animate-fade-in-up">
+        <div class="auth-header text-center">
+            <h2>Create an Account</h2>
+            <p>Join us and land your dream job</p>
+        </div>
+        <form action="{{ url_for('register') }}" method="POST" class="auth-form" id="registerForm">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="email" name="email" required placeholder="john@example.com">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" name="password" required placeholder="••••••••" minlength="8">
+                </div>
+                <small class="form-text">Password must be at least 8 characters.</small>
+            </div>
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="confirm_password" name="confirm_password" required placeholder="••••••••">
+                </div>
+            </div>
+            <button type="submit" class="btn-primary btn-full mt-2" id="registerBtn">
+                <span class="btn-text">Register</span>
+                <i class="fa-solid fa-spinner fa-spin d-none" id="registerSpinner"></i>
+            </button>
+        </form>
+        <div class="auth-footer text-center mt-2">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

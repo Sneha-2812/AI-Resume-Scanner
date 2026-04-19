@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="upload-container container mt-4 mb-4">
+    <div class="upload-card glass-card animate-fade-in-up">
+        <div class="text-center mb-3">
+            <h2>Scan Your Resume</h2>
+            <p>Upload your resume and select a target job role to see how well you match.</p>
+        </div>
+        
+        <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" id="uploadForm">
+            <div class="form-group">
+                <label for="job_id">Target Job Role</label>
+                <div class="custom-select-wrapper">
+                    <select name="job_id" id="job_id" class="custom-select" required>
+                        <option value="" disabled selected>Select a job role...</option>
+                        {% for job in jobs %}
+                            <option value="{{ job.id }}">{{ job.title }}</option>
+                        {% endfor %}
+                    </select>
+                    <i class="fa-solid fa-chevron-down select-icon"></i>
+                </div>
+            </div>
+
+            <div class="form-group mt-3">
+                <label>Upload Resume</label>
+                <div class="drag-drop-zone" id="dropZone">
+                    <i class="fa-solid fa-cloud-upload-alt upload-icon"></i>
+                    <p class="upload-text">Drag and drop your file here or click to browse</p>
+                    <p class="upload-subtext">Supported formats: PDF, DOCX, TXT</p>
+                    <input type="file" name="resume" id="fileInput" accept=".pdf,.docx,.txt" required class="d-none">
+                </div>
+                <div id="fileDisplay" class="file-display d-none mt-2">
+                    <i class="fa-solid fa-file-alt file-type-icon"></i>
+                    <span id="fileName" class="file-name"></span>
+                    <button type="button" id="removeFileBtn" class="remove-file-btn"><i class="fa-solid fa-times"></i></button>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn-primary btn-lg" id="scanBtn" disabled>
+                    <span class="btn-text"><i class="fa-solid fa-search"></i> Scan Resume</span>
+                    <i class="fa-solid fa-spinner fa-spin d-none" id="scanSpinner"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

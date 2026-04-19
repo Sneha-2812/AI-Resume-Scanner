@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container container mt-4 mb-4">
+    <div class="auth-card glass-card animate-fade-in-up">
+        <div class="auth-header text-center">
+            <h2>Welcome Back</h2>
+            <p>Login to your account to continue</p>
+        </div>
+        <form action="{{ url_for('login') }}" method="POST" class="auth-form" id="loginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="email" name="email" required placeholder="john@example.com">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" name="password" required placeholder="••••••••">
+                </div>
+            </div>
+            <button type="submit" class="btn-primary btn-full mt-2" id="loginBtn">
+                <span class="btn-text">Login</span>
+                <i class="fa-solid fa-spinner fa-spin d-none" id="loginSpinner"></i>
+            </button>
+        </form>
+        <div class="auth-footer text-center mt-2">
+            <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

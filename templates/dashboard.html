@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container container mt-4 mb-4">
+    <div class="dashboard-header animate-fade-in-up">
+        <h2>Welcome, {{ session.get('user_name') }}!</h2>
+        <p>Here is an overview of your resume screening activity.</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid mt-3 animate-fade-in-up delay-1">
+        <div class="stat-card glass-card">
+            <div class="stat-icon bg-primary-light">
+                <i class="fa-solid fa-file-upload text-primary"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ stats.total_uploads }}</h3>
+                <p>Total Resumes</p>
+            </div>
+        </div>
+        <div class="stat-card glass-card">
+            <div class="stat-icon bg-success-light">
+                <i class="fa-solid fa-check-circle text-success"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ stats.selected }}</h3>
+                <p>Selected</p>
+            </div>
+        </div>
+        <div class="stat-card glass-card">
+            <div class="stat-icon bg-danger-light">
+                <i class="fa-solid fa-times-circle text-danger"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ stats.rejected }}</h3>
+                <p>Rejected</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="recent-activity mt-4 animate-fade-in-up delay-2">
+        <div class="glass-card table-card">
+            <div class="card-header">
+                <h3>Recent Scans</h3>
+                <a href="{{ url_for('upload') }}" class="btn-primary btn-sm"><i class="fa-solid fa-plus"></i> New Scan</a>
+            </div>
+            <div class="table-responsive mt-2">
+                {% if recent_results %}
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Job Role</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in recent_results %}
+                        <tr>
+                            <td>{{ result.created_at.strftime('%Y-%m-%d %H:%M') if result.created_at else 'N/A' }}</td>
+                            <td>{{ result.job_title }}</td>
+                            <td>
+                                <div class="score-badge {% if result.score >= 80 %}score-high{% elif result.score >= 50 %}score-medium{% else %}score-low{% endif %}">
+                                    {{ result.score }}%
+                                </div>
+                            </td>
+                            <td>
+                                <span class="status-badge {% if result.status == 'Selected' %}status-success{% else %}status-danger{% endif %}">
+                                    {{ result.status }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('result', result_id=result.id) }}" class="btn-outline btn-sm">View</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="empty-state text-center mt-3 mb-3">
+                    <i class="fa-solid fa-folder-open empty-icon"></i>
+                    <p>No resumes scanned yet.</p>
+                    <a href="{{ url_for('upload') }}" class="btn-primary mt-2">Upload your first resume</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

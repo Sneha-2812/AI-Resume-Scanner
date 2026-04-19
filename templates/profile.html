@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="profile-container container mt-4 mb-4">
+    <div class="profile-card glass-card animate-fade-in-up">
+        <div class="profile-header text-center mb-4">
+            <div class="profile-avatar">
+                <i class="fa-solid fa-user-circle"></i>
+            </div>
+            <h2>{{ user.name }}</h2>
+            <p class="text-muted">Member since {{ user.created_at.strftime('%Y-%m-%d') if user.created_at else 'Unknown' }}</p>
+        </div>
+
+        <form action="{{ url_for('profile') }}" method="POST" class="profile-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="name" name="name" value="{{ user.name }}" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="email" value="{{ user.email }}" disabled class="input-disabled">
+                </div>
+                <small class="form-text">Email address cannot be changed.</small>
+            </div>
+
+            <div class="form-divider mt-3 mb-3">
+                <span>Change Password (Optional)</span>
+            </div>
+
+            <div class="form-group">
+                <label for="new_password">New Password</label>
+                <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="new_password" name="new_password" placeholder="Leave blank to keep current password" minlength="8">
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn-primary btn-lg"><i class="fa-solid fa-save"></i> Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container hero-content">
+        <div class="hero-text">
+            <h1 class="animate-fade-in-up">AI Resume Screening & Job Matching System</h1>
+            <p class="subtitle animate-fade-in-up delay-1">Automate your hiring process. Upload your resume, let our AI analyze your skills, and get matched with the best jobs instantly.</p>
+            <div class="hero-buttons animate-fade-in-up delay-2">
+                <a href="{{ url_for('register') }}" class="btn-primary btn-lg">Get Started</a>
+                <a href="{{ url_for('login') }}" class="btn-outline btn-lg">Login</a>
+            </div>
+        </div>
+        <div class="hero-image animate-fade-in-up delay-3">
+            <div class="glass-card mockup-card">
+                <div class="mockup-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div class="mockup-body">
+                    <h3>Scanning Resume...</h3>
+                    <div class="progress-bar-container mt-1">
+                        <div class="progress-bar animate-progress" style="width: 85%;"></div>
+                    </div>
+                    <p class="mt-1"><i class="fa-solid fa-check text-success"></i> Skills Matched: Python, React, SQL</p>
+                    <p><i class="fa-solid fa-briefcase text-primary"></i> Job Found: Full Stack Developer</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section container mt-4 mb-4">
+    <div class="text-center mb-3">
+        <h2>Why Choose Us?</h2>
+    </div>
+    <div class="grid-3">
+        <div class="feature-card glass-card">
+            <i class="fa-solid fa-bolt feature-icon"></i>
+            <h3>Fast Parsing</h3>
+            <p>Extracts text and skills from PDF, DOCX, and TXT files in seconds using advanced NLP.</p>
+        </div>
+        <div class="feature-card glass-card">
+            <i class="fa-solid fa-bullseye feature-icon"></i>
+            <h3>Accurate Matching</h3>
+            <p>Compares your skills directly against job requirements to calculate a precise match score.</p>
+        </div>
+        <div class="feature-card glass-card">
+            <i class="fa-solid fa-briefcase feature-icon"></i>
+            <h3>Smart Recommendations</h3>
+            <p>If you don't match your target role, we suggest other jobs that fit your current skill set.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

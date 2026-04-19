@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="result-container container mt-4 mb-4">
+    <div class="text-center mb-3 animate-fade-in-up">
+        <h2>Screening Result</h2>
+        <p>Analysis for {{ result.filename }} against {{ result.job_title }} role.</p>
+    </div>
+
+    <div class="result-grid mt-3">
+        <!-- Score Card -->
+        <div class="score-section glass-card animate-fade-in-up delay-1 text-center">
+            <h3>Match Score</h3>
+            <div class="circular-progress mt-2 mb-2" data-score="{{ result.score }}">
+                <div class="inner-circle">
+                    <span class="score-value">{{ result.score }}%</span>
+                </div>
+            </div>
+            
+            {% if result.status == 'Selected' %}
+                <div class="status-banner status-success">
+                    <i class="fa-solid fa-check-circle"></i> Congratulations! Your profile is a strong match.
+                </div>
+            {% else %}
+                <div class="status-banner status-danger">
+                    <i class="fa-solid fa-times-circle"></i> Keep improving. Your profile needs more relevant skills.
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Details Card -->
+        <div class="details-section glass-card animate-fade-in-up delay-2">
+            <h3>Skill Analysis</h3>
+            
+            <div class="skills-group mt-3">
+                <h4><i class="fa-solid fa-check text-success"></i> Matched Skills</h4>
+                <div class="skill-tags mt-1">
+                    {% if matched %}
+                        {% for skill in matched %}
+                            <span class="skill-tag tag-success">{{ skill }}</span>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted">No specific skills matched.</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="skills-group mt-3">
+                <h4><i class="fa-solid fa-times text-danger"></i> Missing Skills</h4>
+                <div class="skill-tags mt-1">
+                    {% if missing %}
+                        {% for skill in missing %}
+                            <span class="skill-tag tag-danger">{{ skill }}</span>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted">All required skills matched!</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="action-section mt-4">
+                {% if result.status == 'Rejected' %}
+                    <p class="mb-2">Looking for a better fit based on your current skills?</p>
+                    <a href="{{ url_for('jobs') }}" class="btn-primary"><i class="fa-solid fa-search"></i> Find Matching Jobs</a>
+                {% endif %}
+                <a href="{{ url_for('dashboard') }}" class="btn-outline ml-2"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Circular Progress Bar Animation
+    document.addEventListener("DOMContentLoaded", function() {
+        const progress = document.querySelector('.circular-progress');
+        const score = parseInt(progress.getAttribute('data-score'));
+        let current = 0;
+        
+        let color = score >= 80 ? '#2ecc71' : score >= 50 ? '#f39c12' : '#e74c3c';
+        
+        const interval = setInterval(() => {
+            if(current >= score) {
+                clearInterval(interval);
+            } else {
+                current++;
+                progress.style.background = `conic-gradient(${color} ${current * 3.6}deg, #e2e8f0 0deg)`;
+            }
+        }, 15);
+    });
+</script>
+{% endblock %}
